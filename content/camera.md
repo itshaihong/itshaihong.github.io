@@ -23,7 +23,7 @@ I designed PCB hardware and software around a Raspberry Pi Zero 2 W and four ESP
 
 ![Schematic]()
 
-![PCB layout and routing.]()
+![PCB layout and routing.](assets/images/HHCAM_pcb.png)
 
 ![Power management]()
 
