@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home | Haihong Yu</title><meta name="description" content="Selected projects in embedded systems, hardware acceleration and 3D perception."><meta name="theme-color" content="#f5f6fa"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/just-the-docs.css"><link rel="stylesheet" href="assets/css/portfolio.css"><script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip-to-main" href="#main-content">Skip to main content</a>
+<header class="side-bar"><div class="site-header"><a href="index.html" class="site-title lh-tight">Haihong Yu</a><button id="menu-button" class="site-button btn-reset" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div><div class="site-subtitle">Engineering portfolio</div><nav aria-label="Main navigation" id="site-nav" class="site-nav"><ul class="nav-list"><li class="nav-list-item"><a class="nav-list-link active" href="index.html" aria-current="page">Home</a></li><li class="nav-list-item"><a class="nav-list-link" href="reconstruction.html">3D reconstruction</a></li><li class="nav-list-item"><a class="nav-list-link" href="sbss.html">FPGA velocity search</a></li><li class="nav-list-item"><a class="nav-list-link" href="lenet.html">LeNet-5 acceleration</a></li><li class="nav-list-item"><a class="nav-list-link" href="trajectory.html">Trajectory prediction</a></li><li class="nav-list-item"><a class="nav-list-link" href="embedded.html">Firmware &amp; integration</a></li><li class="nav-list-item"><a class="nav-list-link" href="camera.html">Wigglegram camera</a></li><li class="nav-list-item"><a class="nav-list-link" href="about.html">About &amp; contact</a></li></ul></nav><div class="portfolio-sidebar-footer"><a href="https://github.com/itshaihong">GitHub</a><span> / </span><a href="mailto:haihongyu28@gmail.com">Email</a><p>Embedded systems<br>Hardware acceleration<br>3D perception</p></div></header>
+<div class="main" id="top"><div class="main-header"><div class="portfolio-search" role="search"><label for="search-input">Search projects</label><input id="search-input" type="search" placeholder="Search projects, tools, results…" autocomplete="off" aria-controls="project-results"><div id="project-results" class="project-results" hidden><p id="search-status" role="status" aria-live="polite"></p><ul id="search-links"></ul></div></div><a class="header-guide" href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a></div>
+<div class="main-content-wrap"><main id="main-content" class="main-content" tabindex="-1"><p class="breadcrumb"><a href="index.html">Portfolio</a></p><h1 id="haihong-yu">Haihong Yu</h1>
+<h2 id="embedded-systems-hardware-acceleration-3d-perception">Embedded systems, hardware acceleration &amp; 3D perception</h2>
+<p>I am a Research Engineer at the National University of Singapore&#39;s Satellite Technology and Research Centre, completing an MSc in Computer Engineering. I work across embedded integration, FPGA prototyping and algorithm research.</p>
+<p>I enjoy understanding a workload, turning it into a working implementation, and measuring what the system can actually do. My projects span camera interfaces, memory-intensive search, accelerated inference and geometry-guided reconstruction.</p>
+<p><a href="https://github.com/itshaihong">GitHub</a> · <a href="https://www.linkedin.com/in/haihongyu/">LinkedIn</a> · <a href="mailto:haihongyu28@gmail.com">Email</a></p>
+<hr>
+<h2 id="selected-projects">Selected projects</h2>
+<h3 id="hallucination-aware-3d-reconstruction"><a href="reconstruction.html">Hallucination-aware 3D reconstruction</a></h3>
+<p><strong>MSc research · Computer vision / robot perception</strong></p>
+<p>Integrating object tracking, NvBlox depth fusion and inference-time geometric guidance of a frozen SAM3D model. Evaluated four reconstruction methods across three datasets, separating shape quality from joint shape-and-pose accuracy.</p>
+<p><a class="figure-link" href="assets/images/reconstruction-pipeline.png" aria-label="Open figure: Tracking, measurement fusion and generative reconstruction pipeline"><img src="assets/images/reconstruction-pipeline.png" alt="Tracking, measurement fusion and generative reconstruction pipeline" loading="lazy" decoding="async"></a></p>
+<p><em>From my MSc presentation. The project studies when measured geometry can help—and when errors in that evidence make guidance unreliable.</em></p>
+<h3 id="fpga-velocity-search-for-space-based-surveillance"><a href="sbss.html">FPGA velocity search for space-based surveillance</a></h3>
+<p><strong>Ongoing engineering project · Hardware–software co-design</strong></p>
+<p>From a six-camera system architecture proposal to a VE2302 HLS pilot. The prototype tests numerical equivalence and exposes the local-memory constraints that drive the next architecture decision.</p>
+<h3 id="lenet-5-across-cpu-gpu-and-fpga"><a href="lenet.html">LeNet-5 across CPU, GPU and FPGA</a></h3>
+<p><strong>Graduate team project · Inference acceleration</strong></p>
+<p>Comparing C++, PyTorch and OpenCL implementations, then integrating programmable-logic coprocessors on a Kria platform. The key lesson: kernel acceleration must be evaluated within the whole inference path.</p>
+<h3 id="range-doppler-trajectory-prediction"><a href="trajectory.html">Range–Doppler trajectory prediction</a></h3>
+<p><strong>Collaborative research · Learning-based state prediction</strong></p>
+<p>An LSTM encoder and time-conditioned decoder for satellite conjunction assessment, evaluated against a classical estimation pipeline on 100 independent simulated encounters.</p>
+<h3 id="zynq-firmware-and-camera-integration"><a href="embedded.html">Zynq firmware and camera integration</a></h3>
+<p><strong>Embedded engineering · Interfaces and test infrastructure</strong></p>
+<p>Satellite GNC firmware, hardware-interface drivers, SpaceWire middleware and a camera data replay emulator for star tracker integration.</p>
+<h3 id="wigglegram-camera"><a href="camera.html">Wigglegram camera</a></h3>
+<p><strong>Independent project · Hardware and software integration</strong></p>
+<p>A standalone camera device combining a Raspberry Pi Zero 2 W, four ESP32-CAM modules, custom PCB work and Wi-Fi image download to phones.</p>
+<hr>
+<h2 id="how-i-work">How I work</h2>
+<ul>
+<li><strong>Start from the workload.</strong> Identify data movement, numerical requirements and system constraints before selecting an implementation.</li>
+<li><strong>Build a verifiable prototype.</strong> Keep reference outputs and distinguish simulation evidence from deployment evidence.</li>
+<li><strong>Measure the complete system.</strong> Report benchmark conditions, residual bottlenecks and what remains untested.</li>
+</ul>
+<p>For background, skills and experience, see <a href="about.html">About &amp; contact</a>. For my hardware setup documentation, see <a href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a>.</p>
+</main><footer class="portfolio-footer"><a href="#top">Back to top</a><p>Haihong Yu · <a href="mailto:haihongyu28@gmail.com">haihongyu28@gmail.com</a></p><p class="theme-credit">Styled with <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, matching my <a href="https://github.com/itshaihong/StudentGuide">StudentGuide</a>. Selected figures are credited on their project pages.</p></footer></div></div></body></html>

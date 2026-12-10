@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeNet-5 acceleration | Haihong Yu</title><meta name="description" content="CPU, GPU and FPGA inference benchmarks with explicit comparison boundaries."><meta name="theme-color" content="#f5f6fa"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/just-the-docs.css"><link rel="stylesheet" href="assets/css/portfolio.css"><script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip-to-main" href="#main-content">Skip to main content</a>
+<header class="side-bar"><div class="site-header"><a href="index.html" class="site-title lh-tight">Haihong Yu</a><button id="menu-button" class="site-button btn-reset" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div><div class="site-subtitle">Engineering portfolio</div><nav aria-label="Main navigation" id="site-nav" class="site-nav"><ul class="nav-list"><li class="nav-list-item"><a class="nav-list-link" href="index.html">Home</a></li><li class="nav-list-item"><a class="nav-list-link" href="reconstruction.html">3D reconstruction</a></li><li class="nav-list-item"><a class="nav-list-link" href="sbss.html">FPGA velocity search</a></li><li class="nav-list-item"><a class="nav-list-link active" href="lenet.html" aria-current="page">LeNet-5 acceleration</a></li><li class="nav-list-item"><a class="nav-list-link" href="trajectory.html">Trajectory prediction</a></li><li class="nav-list-item"><a class="nav-list-link" href="embedded.html">Firmware &amp; integration</a></li><li class="nav-list-item"><a class="nav-list-link" href="camera.html">Wigglegram camera</a></li><li class="nav-list-item"><a class="nav-list-link" href="about.html">About &amp; contact</a></li></ul></nav><div class="portfolio-sidebar-footer"><a href="https://github.com/itshaihong">GitHub</a><span> / </span><a href="mailto:haihongyu28@gmail.com">Email</a><p>Embedded systems<br>Hardware acceleration<br>3D perception</p></div></header>
+<div class="main" id="top"><div class="main-header"><div class="portfolio-search" role="search"><label for="search-input">Search projects</label><input id="search-input" type="search" placeholder="Search projects, tools, results…" autocomplete="off" aria-controls="project-results"><div id="project-results" class="project-results" hidden><p id="search-status" role="status" aria-live="polite"></p><ul id="search-links"></ul></div></div><a class="header-guide" href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a></div>
+<div class="main-content-wrap"><main id="main-content" class="main-content" tabindex="-1"><p class="breadcrumb"><a href="index.html">Portfolio</a> / LeNet-5 acceleration</p><h1 id="lenet-5-across-cpu-gpu-and-fpga">LeNet-5 across CPU, GPU and FPGA</h1>
+<p><strong>CEG5203 graduate team project · Wang Yuda and Haihong Yu</strong></p>
+<nav class="page-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#1-goal-and-contribution">1. Goal and contribution</a></li><li><a href="#2-implementations">2. Implementations</a></li><li><a href="#3-desktop-benchmark">3. Desktop benchmark</a></li><li><a href="#4-kria-benchmarks">4. Kria benchmarks</a></li><li><a href="#5-engineering-lesson">5. Engineering lesson</a></li></ul></nav><h2 id="1-goal-and-contribution">1. Goal and contribution</h2>
+<p>The project compared implementations of LeNet-5 for MNIST digit recognition across desktop CPUs, OpenCL GPU execution and a Kria embedded platform. My contribution included co-designing FPGA inference acceleration, integrating processor and programmable-logic execution, and evaluating end-to-end latency. The measurements below are <strong>team project results</strong>.</p>
+<h2 id="2-implementations">2. Implementations</h2>
+<ul>
+<li>Trained a LeNet-5 model with PyTorch and exported parameters for other inference paths.</li>
+<li>Implemented convolution, pooling and fully connected operators in C++ / OpenCL.</li>
+<li>Evaluated pure C++ and OpenCL CPU execution on Kria.</li>
+<li>Connected custom convolution and fully connected IP blocks to the processing system through DMA.</li>
+</ul>
+<p><a class="figure-link" href="assets/images/lenet-integration.png" aria-label="Open figure: Kria programmable logic integration with convolution and fully connected IP blocks"><img src="assets/images/lenet-integration.png" alt="Kria programmable logic integration with convolution and fully connected IP blocks" loading="lazy" decoding="async"></a></p>
+<p><em>Source: CEG5203 presentation, slide 17.</em></p>
+<p>The convolution design used pipelining and DSP multiplication. The fully connected block used pipelining and an unroll factor of eight. Parameters were scaled by 256 for fixed-point arithmetic over 32-bit integer interfaces: this represents <strong>eight fractional bits</strong>, not an INT8 quantization implementation.</p>
+<h2 id="3-desktop-benchmark">3. Desktop benchmark</h2>
+<p>Evaluation on 10,000 MNIST test images. The batched CPU result is shown separately because amortized batch throughput is not the same as single-image latency.</p>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th align="right">Reported average time (ms/image)</th>
+<th align="right">Accuracy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PyTorch CPU, batch = 1</td>
+<td align="right">0.331</td>
+<td align="right">~98.8%</td>
+</tr>
+<tr>
+<td>Pure C++ CPU</td>
+<td align="right">0.341</td>
+<td align="right">~98.9%</td>
+</tr>
+<tr>
+<td>OpenCL GPU</td>
+<td align="right">0.136</td>
+<td align="right">~98.8%</td>
+</tr>
+<tr>
+<td>PyTorch CPU, batch = 1,000</td>
+<td align="right">0.024</td>
+<td align="right">~98.8%</td>
+</tr>
+</tbody></table></div>
+<p>The GPU implementation was faster than the reported single-image CPU paths. It did not beat the batched PyTorch result on amortized time per image. Source: presentation slides 9–12.</p>
+<h2 id="4-kria-benchmarks">4. Kria benchmarks</h2>
+<h3 id="cpu-opencl-cpu-execution">CPU / OpenCL CPU execution</h3>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th align="right">Reported average time (ms/image)</th>
+<th align="right">Accuracy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pure C++ CPU</td>
+<td align="right">38.4174</td>
+<td align="right">98.89%</td>
+</tr>
+<tr>
+<td>OpenCL CPU</td>
+<td align="right">2.50108</td>
+<td align="right">98.89%</td>
+</tr>
+</tbody></table></div>
+<p>This comparison uses 10,000 test images. OpenCL here runs on the CPU; it is not the programmable-logic implementation. Source: slides 13–16.</p>
+<h3 id="python-programmable-logic-execution">Python / programmable-logic execution</h3>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th align="right">Reported average time (ms/image)</th>
+<th align="right">Accuracy on selected 100 images</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Python CPU baseline</td>
+<td align="right">428.641</td>
+<td align="right">100%</td>
+</tr>
+<tr>
+<td>Python + conv1 accelerator</td>
+<td align="right">335.160</td>
+<td align="right">100%</td>
+</tr>
+<tr>
+<td>Python + conv1 + fc1 accelerators</td>
+<td align="right">333.062</td>
+<td align="right">100%</td>
+</tr>
+</tbody></table></div>
+<p>These results use a separate 100-image benchmark under PYNQ. They should not be directly compared with the optimized C++ / OpenCL CPU benchmark above. The reported 100% accuracy is for that subset, not the entire MNIST test set. Source: slides 22–26.</p>
+<h2 id="5-engineering-lesson">5. Engineering lesson</h2>
+<p>Offloading conv1 reduced end-to-end time, while adding fc1 gave only a small additional improvement. Faster kernels alone do not eliminate host execution, data movement and unaccelerated layers.</p>
+<p>Next optimizations identified in the project included retaining weights on the device, accelerating the second convolution, reducing host round-trips, batching and operator fusion. These are proposed improvements, not measured results.</p>
+<p><strong>Tools:</strong> PyTorch, C++, OpenCL, Kria, PYNQ, FPGA HLS and DMA. Source: <em>Hardware Accelerated LeNet-5 for Handwritten Digit Recognition</em>, CEG5203 final project presentation.</p>
+</main><footer class="portfolio-footer"><a href="#top">Back to top</a><p>Haihong Yu · <a href="mailto:haihongyu28@gmail.com">haihongyu28@gmail.com</a></p><p class="theme-credit">Styled with <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, matching my <a href="https://github.com/itshaihong/StudentGuide">StudentGuide</a>. Selected figures are credited on their project pages.</p></footer></div></div></body></html>

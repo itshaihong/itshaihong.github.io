@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FPGA velocity search | Haihong Yu</title><meta name="description" content="Workload analysis, VE2302 HLS prototyping and numerical verification."><meta name="theme-color" content="#f5f6fa"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/just-the-docs.css"><link rel="stylesheet" href="assets/css/portfolio.css"><script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip-to-main" href="#main-content">Skip to main content</a>
+<header class="side-bar"><div class="site-header"><a href="index.html" class="site-title lh-tight">Haihong Yu</a><button id="menu-button" class="site-button btn-reset" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div><div class="site-subtitle">Engineering portfolio</div><nav aria-label="Main navigation" id="site-nav" class="site-nav"><ul class="nav-list"><li class="nav-list-item"><a class="nav-list-link" href="index.html">Home</a></li><li class="nav-list-item"><a class="nav-list-link" href="reconstruction.html">3D reconstruction</a></li><li class="nav-list-item"><a class="nav-list-link active" href="sbss.html" aria-current="page">FPGA velocity search</a></li><li class="nav-list-item"><a class="nav-list-link" href="lenet.html">LeNet-5 acceleration</a></li><li class="nav-list-item"><a class="nav-list-link" href="trajectory.html">Trajectory prediction</a></li><li class="nav-list-item"><a class="nav-list-link" href="embedded.html">Firmware &amp; integration</a></li><li class="nav-list-item"><a class="nav-list-link" href="camera.html">Wigglegram camera</a></li><li class="nav-list-item"><a class="nav-list-link" href="about.html">About &amp; contact</a></li></ul></nav><div class="portfolio-sidebar-footer"><a href="https://github.com/itshaihong">GitHub</a><span> / </span><a href="mailto:haihongyu28@gmail.com">Email</a><p>Embedded systems<br>Hardware acceleration<br>3D perception</p></div></header>
+<div class="main" id="top"><div class="main-header"><div class="portfolio-search" role="search"><label for="search-input">Search projects</label><input id="search-input" type="search" placeholder="Search projects, tools, results…" autocomplete="off" aria-controls="project-results"><div id="project-results" class="project-results" hidden><p id="search-status" role="status" aria-live="polite"></p><ul id="search-links"></ul></div></div><a class="header-guide" href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a></div>
+<div class="main-content-wrap"><main id="main-content" class="main-content" tabindex="-1"><p class="breadcrumb"><a href="index.html">Portfolio</a> / FPGA velocity search</p><h1 id="fpga-velocity-search-for-space-based-surveillance">FPGA velocity search for space-based surveillance</h1>
+<p><strong>Ongoing project · System architecture and HLS prototyping</strong></p>
+<nav class="page-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#1-engineering-problem">1. Engineering problem</a></li><li><a href="#2-my-contribution">2. My contribution</a></li><li><a href="#3-pilot-design">3. Pilot design</a></li><li><a href="#4-verification-status">4. Verification status</a></li><li><a href="#5-what-the-prototype-changed">5. What the prototype changed</a></li><li><a href="#6-next-milestones">6. Next milestones</a></li></ul></nav><h2 id="1-engineering-problem">1. Engineering problem</h2>
+<p>A six-camera Space-Based Surveillance System needs preprocessing, repeated motion search and resident space object (RSO) detection. The architecture must account for data movement and local storage as well as arithmetic throughput.</p>
+<p>I proposed an arrangement in which each group of three cameras connects to an intermediate SoC for preprocessing and search, with two intermediate SoCs feeding a larger SoC for RSO detection. This is an architecture proposal, not a completed deployed system.</p>
+<h2 id="2-my-contribution">2. My contribution</h2>
+<ul>
+<li>Analyzed software workloads and hardware requirements to inform architecture and SoC selection.</li>
+<li>Worked with the algorithm researcher on a scaled-down reference suitable for a hardware pilot.</li>
+<li>Built a modular velocity-search prototype on the Versal VE2302 using Vitis HLS and Vivado.</li>
+<li>Compared reference and implementation outputs, inspected integration reports and used the findings to discuss more efficient implementation strategies.</li>
+</ul>
+<h2 id="3-pilot-design">3. Pilot design</h2>
+<p>The implemented IP handles <strong>velocity search</strong>, not the complete RSO detection pipeline. It reads preprocessed likelihood maps, accumulates samples along candidate trajectories, and retains the best score and velocity index at each pixel.</p>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr>
+<th>Design choice</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>15 independent URAM frame banks</td>
+<td>Allow parallel access across the search window</td>
+</tr>
+<tr>
+<td>Unrolled frame reads</td>
+<td>Expose parallel sample access</td>
+</tr>
+<tr>
+<td>Ordered floating-point accumulation</td>
+<td>Preserve reference numerical behavior</td>
+</tr>
+<tr>
+<td>Pixel-loop pipelining</td>
+<td>Overlap successive pixel/velocity evaluations</td>
+</tr>
+<tr>
+<td>Separate score and index maps</td>
+<td>Retain both the best evidence and its motion hypothesis</td>
+</tr>
+</tbody></table></div>
+<p>The HLS report achieved <strong>II = 1 for the pixel loop</strong>. This is an initiation interval for pixel/velocity evaluations, not one complete search per cycle or a measured board throughput.</p>
+<h2 id="4-verification-status">4. Verification status</h2>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full golden C simulation</td>
+<td>256 × 256 images, 15 frames and 8,757 velocity hypotheses; zero score-bit/index mismatches</td>
+</tr>
+<tr>
+<td>Directed RTL co-simulation</td>
+<td>Four cases passed</td>
+</tr>
+<tr>
+<td>Integrated placement</td>
+<td>Completed in the example platform</td>
+</tr>
+<tr>
+<td>Routed timing closure</td>
+<td>Not yet established in the project record</td>
+</tr>
+<tr>
+<td>Golden-vector execution on hardware</td>
+<td>Not yet established in the project record</td>
+</tr>
+</tbody></table></div>
+<h2 id="5-what-the-prototype-changed">5. What the prototype changed</h2>
+<p>The pilot made the memory scaling problem concrete. Storing 15 full float32 frames requires <strong>3.75 MiB at 256 × 256</strong>, increasing to <strong>60 MiB at 1024 × 1024</strong>, before result buffers and other pipeline stages.</p>
+<p>More external memory does not solve a design that statically allocates its working set to on-chip memory. I proposed tiled search with motion margins, preserving boundary handling, accumulation order and tie behavior. This redesign remains a proposed next step.</p>
+<h2 id="6-next-milestones">6. Next milestones</h2>
+<p>Complete routed timing analysis, run golden vectors on the board, measure execution separately from transfer/setup overhead, and verify a tiled search implementation before scaling the full pipeline.</p>
+<p><strong>Tools:</strong> C++, Vitis HLS, Vivado, Versal VE2302, AXI and on-chip memory banking. This summary reflects the supplied pilot-test record; it does not claim deployed detection performance.</p>
+</main><footer class="portfolio-footer"><a href="#top">Back to top</a><p>Haihong Yu · <a href="mailto:haihongyu28@gmail.com">haihongyu28@gmail.com</a></p><p class="theme-credit">Styled with <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, matching my <a href="https://github.com/itshaihong/StudentGuide">StudentGuide</a>. Selected figures are credited on their project pages.</p></footer></div></div></body></html>

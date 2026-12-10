@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trajectory prediction | Haihong Yu</title><meta name="description" content="LSTM-based range–Doppler prediction for satellite conjunction assessment."><meta name="theme-color" content="#f5f6fa"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/just-the-docs.css"><link rel="stylesheet" href="assets/css/portfolio.css"><script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip-to-main" href="#main-content">Skip to main content</a>
+<header class="side-bar"><div class="site-header"><a href="index.html" class="site-title lh-tight">Haihong Yu</a><button id="menu-button" class="site-button btn-reset" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div><div class="site-subtitle">Engineering portfolio</div><nav aria-label="Main navigation" id="site-nav" class="site-nav"><ul class="nav-list"><li class="nav-list-item"><a class="nav-list-link" href="index.html">Home</a></li><li class="nav-list-item"><a class="nav-list-link" href="reconstruction.html">3D reconstruction</a></li><li class="nav-list-item"><a class="nav-list-link" href="sbss.html">FPGA velocity search</a></li><li class="nav-list-item"><a class="nav-list-link" href="lenet.html">LeNet-5 acceleration</a></li><li class="nav-list-item"><a class="nav-list-link active" href="trajectory.html" aria-current="page">Trajectory prediction</a></li><li class="nav-list-item"><a class="nav-list-link" href="embedded.html">Firmware &amp; integration</a></li><li class="nav-list-item"><a class="nav-list-link" href="camera.html">Wigglegram camera</a></li><li class="nav-list-item"><a class="nav-list-link" href="about.html">About &amp; contact</a></li></ul></nav><div class="portfolio-sidebar-footer"><a href="https://github.com/itshaihong">GitHub</a><span> / </span><a href="mailto:haihongyu28@gmail.com">Email</a><p>Embedded systems<br>Hardware acceleration<br>3D perception</p></div></header>
+<div class="main" id="top"><div class="main-header"><div class="portfolio-search" role="search"><label for="search-input">Search projects</label><input id="search-input" type="search" placeholder="Search projects, tools, results…" autocomplete="off" aria-controls="project-results"><div id="project-results" class="project-results" hidden><p id="search-status" role="status" aria-live="polite"></p><ul id="search-links"></ul></div></div><a class="header-guide" href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a></div>
+<div class="main-content-wrap"><main id="main-content" class="main-content" tabindex="-1"><p class="breadcrumb"><a href="index.html">Portfolio</a> / Trajectory prediction</p><h1 id="range-doppler-trajectory-prediction">Range–Doppler trajectory prediction</h1>
+<p><strong>Collaborative satellite conjunction research</strong></p>
+<p>Paper: <em>Range-Doppler based In-Orbit Conjunction Assessment via LSTM-based Recurrent Neural Network</em><br>Authors: Haihong Yu, Shu Ting Goh, Sheral Crescent Tissera and Ankit Srivastava</p>
+<nav class="page-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#1-problem-and-my-contribution">1. Problem and my contribution</a></li><li><a href="#2-method">2. Method</a></li><li><a href="#3-evaluation-design">3. Evaluation design</a></li><li><a href="#4-reported-results">4. Reported results</a></li><li><a href="#5-limitations-and-next-steps">5. Limitations and next steps</a></li></ul></nav><h2 id="1-problem-and-my-contribution">1. Problem and my contribution</h2>
+<p>Conjunction assessment needs estimates of the time of closest approach (TCA) and miss distance. This project investigates a learned mapping from short radar observation histories to future relative states.</p>
+<p>I developed an LSTM-based range–Doppler trajectory predictor and evaluated it on 100 independent simulated episodes. The method and results below describe the collaborative paper, not a flight-tested navigation product.</p>
+<h2 id="2-method">2. Method</h2>
+<p><a class="figure-link" href="assets/images/trajectory-model.png" aria-label="Open figure: LSTM encoder and time-conditioned decoder architecture"><img src="assets/images/trajectory-model.png" alt="LSTM encoder and time-conditioned decoder architecture" loading="lazy" decoding="async"></a></p>
+<p><em>Source: paper Figure 2. A radar tracklet is encoded once, then combined with a query time to predict relative position and velocity.</em></p>
+<p>The input combines range, Doppler range-rate and the derivative of their product. A recurrent encoder maps the observation sequence into a latent vector. A time-conditioned MLP predicts relative position and velocity in the observer&#39;s RTN frame.</p>
+<p>TCA is found by searching for the time at which predicted relative position and velocity are orthogonal. The implementation uses Brent&#39;s method with the learned model as a function evaluator, rather than numerically integrating every intermediate future state.</p>
+<h2 id="3-evaluation-design">3. Evaluation design</h2>
+<p>The paper uses 1,000 training episodes and 100 independent testing episodes generated by an Orekit-based simulation. Training expands episodes into tracklet/time-query pairs; test evaluation uses one standalone conjunction case per episode.</p>
+<p>The classical comparator combines batch least squares and a J2 propagation model. Both methods share the underlying simulated truth trajectories, but the measurement arrangements differ: the learned method uses the spaceborne observation path, while the classical baseline uses a favorably positioned ground station.</p>
+<h2 id="4-reported-results">4. Reported results</h2>
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Project data table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th align="right">Successful cases</th>
+<th align="right">Mean TCA error</th>
+<th align="right">Mean miss-distance error</th>
+<th align="right">Mean compute time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LSTM-based framework</td>
+<td align="right">100 / 100</td>
+<td align="right">2.11 s</td>
+<td align="right">0.72 km</td>
+<td align="right">28.87 ms</td>
+</tr>
+<tr>
+<td>BLS + J2 baseline</td>
+<td align="right">100 / 100</td>
+<td align="right">0.62 s</td>
+<td align="right">0.60 km</td>
+<td align="right">5.40 s</td>
+</tr>
+</tbody></table></div>
+<p><em>Source: paper Table 2. Runtime is reported for the study&#39;s evaluation setup.</em></p>
+<p>The reported runtime ratio is approximately <strong>187×</strong>, with higher mean TCA and miss-distance errors for the learned method. This is a tradeoff within the specified simulation and baseline setup, not a general hardware speedup or proof of onboard operational safety.</p>
+<h2 id="5-limitations-and-next-steps">5. Limitations and next steps</h2>
+<ul>
+<li>Finite differences can amplify sensor noise in the input features.</li>
+<li>Short observations may not capture all relevant dynamics.</li>
+<li>TCA root-finding depends on the quality and smoothness of predicted states.</li>
+<li>Wider orbital regimes and flight-representative hardware testing remain future work.</li>
+</ul>
+<p><strong>Research status:</strong> related paper accepted to AIAA SciTech Forum 2027, as recorded in my CV. The full manuscript is not redistributed on this site.</p>
+</main><footer class="portfolio-footer"><a href="#top">Back to top</a><p>Haihong Yu · <a href="mailto:haihongyu28@gmail.com">haihongyu28@gmail.com</a></p><p class="theme-credit">Styled with <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, matching my <a href="https://github.com/itshaihong/StudentGuide">StudentGuide</a>. Selected figures are credited on their project pages.</p></footer></div></div></body></html>

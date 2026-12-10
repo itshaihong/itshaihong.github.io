@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firmware &amp; integration | Haihong Yu</title><meta name="description" content="Zynq firmware, SpaceWire middleware and camera replay."><meta name="theme-color" content="#f5f6fa"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/just-the-docs.css"><link rel="stylesheet" href="assets/css/portfolio.css"><script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
+<body><a class="skip-to-main" href="#main-content">Skip to main content</a>
+<header class="side-bar"><div class="site-header"><a href="index.html" class="site-title lh-tight">Haihong Yu</a><button id="menu-button" class="site-button btn-reset" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div><div class="site-subtitle">Engineering portfolio</div><nav aria-label="Main navigation" id="site-nav" class="site-nav"><ul class="nav-list"><li class="nav-list-item"><a class="nav-list-link" href="index.html">Home</a></li><li class="nav-list-item"><a class="nav-list-link" href="reconstruction.html">3D reconstruction</a></li><li class="nav-list-item"><a class="nav-list-link" href="sbss.html">FPGA velocity search</a></li><li class="nav-list-item"><a class="nav-list-link" href="lenet.html">LeNet-5 acceleration</a></li><li class="nav-list-item"><a class="nav-list-link" href="trajectory.html">Trajectory prediction</a></li><li class="nav-list-item"><a class="nav-list-link active" href="embedded.html" aria-current="page">Firmware &amp; integration</a></li><li class="nav-list-item"><a class="nav-list-link" href="camera.html">Wigglegram camera</a></li><li class="nav-list-item"><a class="nav-list-link" href="about.html">About &amp; contact</a></li></ul></nav><div class="portfolio-sidebar-footer"><a href="https://github.com/itshaihong">GitHub</a><span> / </span><a href="mailto:haihongyu28@gmail.com">Email</a><p>Embedded systems<br>Hardware acceleration<br>3D perception</p></div></header>
+<div class="main" id="top"><div class="main-header"><div class="portfolio-search" role="search"><label for="search-input">Search projects</label><input id="search-input" type="search" placeholder="Search projects, tools, results…" autocomplete="off" aria-controls="project-results"><div id="project-results" class="project-results" hidden><p id="search-status" role="status" aria-live="polite"></p><ul id="search-links"></ul></div></div><a class="header-guide" href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a></div>
+<div class="main-content-wrap"><main id="main-content" class="main-content" tabindex="-1"><p class="breadcrumb"><a href="index.html">Portfolio</a> / Firmware &amp; integration</p><h1 id="zynq-firmware-and-camera-integration">Zynq firmware and camera integration</h1>
+<p><strong>Research engineering · Satellite systems</strong></p>
+<nav class="page-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#1-scope">1. Scope</a></li><li><a href="#2-my-contribution">2. My contribution</a></li><li><a href="#3-why-replay-matters">3. Why replay matters</a></li><li><a href="#4-related-work">4. Related work</a></li></ul></nav><h2 id="1-scope">1. Scope</h2>
+<p>My embedded work at NUS STAR includes satellite guidance, navigation and control firmware, hardware-interface drivers and camera integration support on Zynq platforms.</p>
+<h2 id="2-my-contribution">2. My contribution</h2>
+<ul>
+<li>Developed GNC firmware and hardware-interface drivers on Zynq.</li>
+<li>Built SpaceWire middleware for star tracker integration.</li>
+<li>Built a camera data replay emulator on Zynq-7000 to support integration testing.</li>
+</ul>
+<h2 id="3-why-replay-matters">3. Why replay matters</h2>
+<p>A replay source separates the integration problem from the availability of the physical camera. It provides a practical way to exercise the data path during development and reproduce integration scenarios.</p>
+<p>This work complements my acceleration projects: algorithms only become useful on a device when interfaces, data movement and test infrastructure work together.</p>
+<h2 id="4-related-work">4. Related work</h2>
+<ul>
+<li><a href="sbss.html">SBSS velocity-search prototype</a>: architecture analysis and HLS verification.</li>
+<li><a href="lenet.html">LeNet-5 acceleration</a>: processor / programmable-logic integration and latency measurement.</li>
+<li><a href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a>: hardware and software setup documentation.</li>
+</ul>
+<p>This page summarizes my recorded engineering responsibilities. It does not claim flight qualification or publish internal firmware.</p>
+</main><footer class="portfolio-footer"><a href="#top">Back to top</a><p>Haihong Yu · <a href="mailto:haihongyu28@gmail.com">haihongyu28@gmail.com</a></p><p class="theme-credit">Styled with <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, matching my <a href="https://github.com/itshaihong/StudentGuide">StudentGuide</a>. Selected figures are credited on their project pages.</p></footer></div></div></body></html>
