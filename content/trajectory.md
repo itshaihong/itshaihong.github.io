@@ -5,7 +5,7 @@
 Paper: *Range-Doppler based In-Orbit Conjunction Assessment via LSTM-based Recurrent Neural Network*  
 Authors: Haihong Yu, Shu Ting Goh, Sheral Crescent Tissera and Ankit Srivastava
 
-## 1. Problem and my contribution
+## 1. Problem
 
 Conjunction assessment needs estimates of the time of closest approach (TCA) and miss distance. This project investigates a learned mapping from short radar observation histories to future relative states.
 
@@ -15,7 +15,6 @@ I developed an LSTM-based range–Doppler trajectory predictor and evaluated it 
 
 ![LSTM encoder and time-conditioned decoder architecture](assets/images/trajectory-model.png)
 
-*Source: paper Figure 2. A radar tracklet is encoded once, then combined with a query time to predict relative position and velocity.*
 
 The input combines range, Doppler range-rate and the derivative of their product. A recurrent encoder maps the observation sequence into a latent vector. A time-conditioned MLP predicts relative position and velocity in the observer's RTN frame.
 
@@ -45,4 +44,4 @@ The reported runtime ratio is approximately **187×**, with higher mean TCA and 
 - TCA root-finding depends on the quality and smoothness of predicted states.
 - Wider orbital regimes and flight-representative hardware testing remain future work.
 
-**Research status:** related paper accepted to AIAA SciTech Forum 2027, as recorded in my CV. The full manuscript is not redistributed on this site.
+**Research status:** related paper accepted to AIAA SciTech Forum 2027. The full manuscript is not redistributed on this site.

@@ -4,9 +4,12 @@
 
 ## 1. Engineering problem
 
-A six-camera Space-Based Surveillance System needs preprocessing, repeated motion search and resident space object (RSO) detection. The architecture must account for data movement and local storage as well as arithmetic throughput.
+A six-camera system needs preprocessing, repeated motion search and resident space object (RSO) detection. The architecture must account for data movement and local storage as well as arithmetic throughput.
 
 I proposed an arrangement in which each group of three cameras connects to an intermediate SoC for preprocessing and search, with two intermediate SoCs feeding a larger SoC for RSO detection. This is an architecture proposal, not a completed deployed system.
+
+![Candidate architecture for 6-camera system](assets/images/camera_architecture.png)
+
 
 ## 2. My contribution
 
@@ -14,6 +17,9 @@ I proposed an arrangement in which each group of three cameras connects to an in
 - Worked with the algorithm researcher on a scaled-down reference suitable for a hardware pilot.
 - Built a modular velocity-search prototype on the Versal VE2302 using Vitis HLS and Vivado.
 - Compared reference and implementation outputs, inspected integration reports and used the findings to discuss more efficient implementation strategies.
+
+![Ve2302 Versal AI Edge evaluation kit.](assets/images/tria.jpg)
+
 
 ## 3. Pilot design
 

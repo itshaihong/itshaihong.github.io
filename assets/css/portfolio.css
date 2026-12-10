@@ -25,6 +25,9 @@ body{overflow-wrap:break-word}
 .main-content h1,.main-content h2,.main-content h3{scroll-margin-top:24px}
 .main-content p,.main-content li{line-height:1.7}
 .main-content img{display:block;max-width:100%;height:auto;border:1px solid #eeebee;margin:24px 0 8px}
+.profile-intro{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center;margin:0 0 36px}
+.profile-intro p{margin:0}
+.main-content .profile-picture{width:180px;height:180px;object-fit:cover;border:0;border-radius:50%;margin:0}
 .figure-link{display:block;text-decoration:none!important;background-image:none!important}
 .main-content p:has(>em:only-child){font-size:12px;color:#716e77}
 .page-toc{border-top:1px solid #eeebee;border-bottom:1px solid #eeebee;padding:16px 0;margin:26px 0;font-size:13px}
@@ -40,7 +43,7 @@ body{overflow-wrap:break-word}
 .portfolio-footer .theme-credit{font-size:11px;line-height:1.6}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7253c9;outline-offset:3px}
 #menu-button{font-size:13px;padding:8px 12px}
-@media(max-width:799px){.site-subtitle{padding:0 1rem 10px}.portfolio-sidebar-footer{display:none}.main-header{display:flex!important;padding:0 1rem}.site-nav{display:none}.site-nav.is-open{display:block}.main-content-wrap{padding:24px 16px}.page-toc ul{columns:1}.main-content h1{font-size:30px}.main-content h2{font-size:23px}.header-guide{font-size:11px}.project-results{left:0;right:-80px}.table-wrapper{max-width:100%}}
+@media(max-width:799px){.site-subtitle{padding:0 1rem 10px}.portfolio-sidebar-footer{display:none}.main-header{display:flex!important;padding:0 1rem}.site-nav{display:none}.site-nav.is-open{display:block}.main-content-wrap{padding:24px 16px}.page-toc ul{columns:1}.main-content h1{font-size:30px}.main-content h2{font-size:23px}.header-guide{font-size:11px}.project-results{left:0;right:-80px}.table-wrapper{max-width:100%}.profile-intro{grid-template-columns:1fr;gap:16px}.main-content .profile-picture{width:150px;height:150px}}
 @media(min-width:800px){#menu-button{display:none}.side-bar{display:flex;flex-direction:column}.site-nav{display:block!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.side-bar,.main-header,.page-toc,.portfolio-footer{display:none!important}.main{margin:0;max-width:none}.main-content-wrap{padding:0}.table-wrapper{overflow:visible}.main-content table{min-width:0}.main-content img{max-height:450px;object-fit:contain}.main-content h2{break-after:avoid}}

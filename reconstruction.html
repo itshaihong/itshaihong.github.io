@@ -1,24 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D reconstruction | Haihong Yu</title><meta name="description" content="Geometry-guided SAM3D reconstruction with tracking, fusion and evaluation."><meta name="theme-color" content="#f5f6fa"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/just-the-docs.css"><link rel="stylesheet" href="assets/css/portfolio.css"><script defer src="assets/search-data.js"></script><script defer src="assets/site.js"></script></head>
 <body><a class="skip-to-main" href="#main-content">Skip to main content</a>
-<header class="side-bar"><div class="site-header"><a href="index.html" class="site-title lh-tight">Haihong Yu</a><button id="menu-button" class="site-button btn-reset" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div><div class="site-subtitle">Engineering portfolio</div><nav aria-label="Main navigation" id="site-nav" class="site-nav"><ul class="nav-list"><li class="nav-list-item"><a class="nav-list-link" href="index.html">Home</a></li><li class="nav-list-item"><a class="nav-list-link active" href="reconstruction.html" aria-current="page">3D reconstruction</a></li><li class="nav-list-item"><a class="nav-list-link" href="sbss.html">FPGA velocity search</a></li><li class="nav-list-item"><a class="nav-list-link" href="lenet.html">LeNet-5 acceleration</a></li><li class="nav-list-item"><a class="nav-list-link" href="trajectory.html">Trajectory prediction</a></li><li class="nav-list-item"><a class="nav-list-link" href="embedded.html">Firmware &amp; integration</a></li><li class="nav-list-item"><a class="nav-list-link" href="camera.html">Wigglegram camera</a></li><li class="nav-list-item"><a class="nav-list-link" href="about.html">About &amp; contact</a></li></ul></nav><div class="portfolio-sidebar-footer"><a href="https://github.com/itshaihong">GitHub</a><span> / </span><a href="mailto:haihongyu28@gmail.com">Email</a><p>Embedded systems<br>Hardware acceleration<br>3D perception</p></div></header>
-<div class="main" id="top"><div class="main-header"><div class="portfolio-search" role="search"><label for="search-input">Search projects</label><input id="search-input" type="search" placeholder="Search projects, tools, results…" autocomplete="off" aria-controls="project-results"><div id="project-results" class="project-results" hidden><p id="search-status" role="status" aria-live="polite"></p><ul id="search-links"></ul></div></div><a class="header-guide" href="https://itshaihong.github.io/StudentGuide/">StudentGuide</a></div>
+<header class="side-bar"><div class="site-header"><a href="index.html" class="site-title lh-tight">Haihong Yu</a><button id="menu-button" class="site-button btn-reset" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">Menu</button></div><div class="site-subtitle">I build stuff</div><nav aria-label="Main navigation" id="site-nav" class="site-nav"><ul class="nav-list"><li class="nav-list-item"><a class="nav-list-link" href="index.html">Home</a></li><li class="nav-list-item"><a class="nav-list-link active" href="reconstruction.html" aria-current="page">3D reconstruction</a></li><li class="nav-list-item"><a class="nav-list-link" href="sbss.html">FPGA velocity search</a></li><li class="nav-list-item"><a class="nav-list-link" href="lenet.html">LeNet-5 acceleration</a></li><li class="nav-list-item"><a class="nav-list-link" href="trajectory.html">Trajectory prediction</a></li><li class="nav-list-item"><a class="nav-list-link" href="embedded.html">Firmware &amp; integration</a></li><li class="nav-list-item"><a class="nav-list-link" href="camera.html">Wigglegram camera</a></li><li class="nav-list-item"><a class="nav-list-link" href="about.html">About &amp; contact</a></li></ul></nav><div class="portfolio-sidebar-footer"><a href="https://github.com/itshaihong">GitHub</a><span> / </span><a href="mailto:haihongyu28@gmail.com">Email</a><p>Embedded systems<br>Hardware acceleration<br>3D perception</p></div></header>
+<div class="main" id="top"><div class="main-header"><div class="portfolio-search" role="search"><label for="search-input">Search projects</label><input id="search-input" type="search" placeholder="Search projects, tools, results…" autocomplete="off" aria-controls="project-results"><div id="project-results" class="project-results" hidden><p id="search-status" role="status" aria-live="polite"></p><ul id="search-links"></ul></div></div></a></div>
 <div class="main-content-wrap"><main id="main-content" class="main-content" tabindex="-1"><p class="breadcrumb"><a href="index.html">Portfolio</a> / 3D reconstruction</p><h1 id="hallucination-aware-object-shape-and-trajectory-estimation">Hallucination-aware object shape and trajectory estimation</h1>
-<p><strong>MSc project, National University of Singapore</strong><br>Supervisors: Rajat Talak and Sheral Crescent Tissera</p>
-<nav class="page-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#1-problem">1. Problem</a></li><li><a href="#2-my-contribution">2. My contribution</a></li><li><a href="#3-method">3. Method</a></li><li><a href="#4-evaluation">4. Evaluation</a></li><li><a href="#5-findings-and-limitations">5. Findings and limitations</a></li><li><a href="#6-tools-and-source-material">6. Tools and source material</a></li></ul></nav><h2 id="1-problem">1. Problem</h2>
+<p><strong>MSc project, National University of Singapore</strong><br>Supervisors: Professor Rajat Talak and Professor Sheral Crescent Tissera</p>
+<nav class="page-toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#1-problem">1. Problem</a></li><li><a href="#2-my-contribution">2. My contribution</a></li><li><a href="#3-method">3. Method</a></li><li><a href="#4-evaluation">4. Evaluation</a></li><li><a href="#5-findings-and-limitations">5. Findings and limitations</a></li></ul></nav><h2 id="1-problem">1. Problem</h2>
 <p>A robot observing a partially visible object needs both its relative motion and its geometry. Depth fusion preserves measurement evidence but leaves unseen regions incomplete. A generative model can complete the object, but its inferred surfaces may contradict subsequent observations.</p>
 <p>My research question was: <strong>can observed surfaces and free space guide a frozen SAM3D model toward measurement-consistent completion?</strong></p>
 <h2 id="2-my-contribution">2. My contribution</h2>
 <ul>
-<li>Integrated object tracking, NvBlox reconstruction and SAM3D generation into a joint pipeline.</li>
+<li>Integrated object tracking, <strong>NvBlox</strong> reconstruction and <strong>SAM3D</strong> generation into a joint pipeline.</li>
 <li>Implemented inference-time geometric guidance by correcting latent variables between learned flow updates, with the pretrained model frozen.</li>
 <li>Prepared evidence through anchor/supporting-view selection, registration and multi-view consensus filtering.</li>
-<li>Generated synthetic spacecraft data using PyBullet and Blender, organized evaluation datasets and compared reconstruction methods.</li>
+<li>Generated synthetic spacecraft data using <strong>PyBullet</strong> and <strong>Blender</strong>, organized evaluation datasets and compared reconstruction methods.</li>
 <li>Separated aligned shape evaluation from joint shape-and-pose evaluation to expose error propagation.</li>
 </ul>
 <h2 id="3-method">3. Method</h2>
-<p><a class="figure-link" href="assets/images/reconstruction-pipeline.png" aria-label="Open figure: Pipeline from tracking and fusion to geometric guidance"><img src="assets/images/reconstruction-pipeline.png" alt="Pipeline from tracking and fusion to geometric guidance" loading="lazy" decoding="async"></a></p>
-<p><em>Source: MSc project presentation, slide 7.</em></p>
+<p><a class="figure-link" href="assets/images/msc_pipeline.png" aria-label="Open figure: Pipeline from tracking and fusion to geometric guidance"><img src="assets/images/msc_pipeline.png" alt="Pipeline from tracking and fusion to geometric guidance" loading="lazy" decoding="async"></a></p>
 <p>Tracking establishes a shared object frame. NvBlox fuses depth observations into a measured surface. Selected views and registered evidence then constrain SAM3D&#39;s first-stage shape generation.</p>
 <p>During selected flow steps, I decode the shape field, evaluate surface, free-space and prior-preservation losses, and backpropagate a correction to the latent representation. This is <strong>inference-time guidance</strong>, not model retraining.</p>
 <p>The evidence distinguishes three cases:</p>
@@ -54,17 +53,17 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>SJTR</td>
+<td><strong>SJTR</strong></td>
 <td>22 objects, 44 sequences, 1,200 frames per sequence</td>
 <td>Synthetic spacecraft scenes generated with PyBullet and Blender</td>
 </tr>
 <tr>
-<td>SLAB</td>
+<td><strong>SLAB</strong></td>
 <td>2 objects, 3 sequences, 2,300+ frames per sequence</td>
 <td>Spacecraft imagery with CAD-rendered depth; not sensor-realistic RGB-D</td>
 </tr>
 <tr>
-<td>HO3D</td>
+<td><strong>HO3D</strong></td>
 <td>4 objects, 13 sequences, 1,600+ frames per sequence</td>
 <td>Hand–object scenes with different occlusion patterns</td>
 </tr>
@@ -72,46 +71,10 @@
 <p>Tracking uses absolute and relative pose errors. Shape evaluation uses F1 and Chamfer distance after independent similarity alignment. Joint evaluation instead uses the tracked pose to preserve the effect of pose errors.</p>
 <h3 id="a-result-that-illustrates-the-tradeoff">A result that illustrates the tradeoff</h3>
 <p><a class="figure-link" href="assets/images/reconstruction-results.png" aria-label="Open figure: Cheops reconstruction snapshots at different observation budgets"><img src="assets/images/reconstruction-results.png" alt="Cheops reconstruction snapshots at different observation budgets" loading="lazy" decoding="async"></a></p>
-<p><em>Source: presentation slide 20. Each observation budget is a separate prefix run, including view selection, registration and generation.</em></p>
-<div class="table-wrapper" tabindex="0" role="region" aria-label="Project data table"><table>
-<thead>
-<tr>
-<th>Cheops observation budget</th>
-<th align="right">F1 at 5 cm</th>
-<th align="right">Chamfer distance (m)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>150 frames</td>
-<td align="right">0.4493</td>
-<td align="right">0.1005</td>
-</tr>
-<tr>
-<td>300 frames</td>
-<td align="right">0.4352</td>
-<td align="right">0.0942</td>
-</tr>
-<tr>
-<td>450 frames</td>
-<td align="right">0.5493</td>
-<td align="right">0.0666</td>
-</tr>
-<tr>
-<td>600 frames</td>
-<td align="right">0.5394</td>
-<td align="right">0.0731</td>
-</tr>
-<tr>
-<td>750 frames</td>
-<td align="right">0.5614</td>
-<td align="right">0.0699</td>
-</tr>
-</tbody></table></div>
-<p>These are guided Stage-2 results after independent Sim(3) alignment, from presentation slide 21. More observations did <strong>not</strong> improve every metric monotonically: F1 was highest at 750 frames, while Chamfer was lowest at 450 frames.</p>
+<p>More observations did <strong>not</strong> improve every metric monotonically: F1 was highest at 750 frames, while Chamfer was lowest at 450 frames.</p>
 <h2 id="5-findings-and-limitations">5. Findings and limitations</h2>
 <p>Guidance did not consistently improve aligned shape F1 across the evaluated datasets. The presentation reports modest joint shape-and-pose gains relative to unguided generation, with benefits dependent on initialization, evidence quality and registration.</p>
 <p>Tracking errors can distort fusion, registration can misplace constraints, and guidance can reinforce those errors. A severely inaccurate initial shape can also exceed what a limited correction schedule can repair.</p>
 <p>Parameter selection used a five-object development cohort. It was <strong>not held-out evaluation</strong>, and the presented study does not include loss-removal component ablations. Future work includes uncertainty-aware evidence, stronger registration, adaptive guidance and evaluation with more diverse measured RGB-D data.</p>
-<h2 id="6-tools-and-source-material">6. Tools and source material</h2>
-<p>Python, PyTorch, SAM3D, NvBlox, PyBullet and Blender. Summary and selected figures are drawn from <em>Hallucination-Aware Object Shape and Trajectory Estimation</em>, CEG5003 MSc presentation, especially slides 5–18, 20–21 and 31–39.</p>
-</main><footer class="portfolio-footer"><a href="#top">Back to top</a><p>Haihong Yu · <a href="mailto:haihongyu28@gmail.com">haihongyu28@gmail.com</a></p><p class="theme-credit">Styled with <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, matching my <a href="https://github.com/itshaihong/StudentGuide">StudentGuide</a>. Selected figures are credited on their project pages.</p></footer></div></div></body></html>
+<p><strong>Tools:</strong> Python, PyTorch, SAM3D, NvBlox, PyBullet and Blender.</p>
+</main><footer class="portfolio-footer"><a href="#top">Back to top</a><p>Haihong Yu · <a href="mailto:haihongyu28@gmail.com">haihongyu28@gmail.com</a></p><p class="theme-credit">Styled with <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>. Selected figures are credited on their project pages.</p></footer></div></div></body></html>

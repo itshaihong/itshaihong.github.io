@@ -13,11 +13,10 @@ The project compared implementations of LeNet-5 for MNIST digit recognition acro
 - Evaluated pure C++ and OpenCL CPU execution on Kria.
 - Connected custom convolution and fully connected IP blocks to the processing system through DMA.
 
-![Kria programmable logic integration with convolution and fully connected IP blocks](assets/images/lenet-integration.png)
+![Kria programmable logic integration with convolution and fully connected IP blocks](assets/images/lenet-integration.jpeg)
 
-*Source: CEG5203 presentation, slide 17.*
 
-The convolution design used pipelining and DSP multiplication. The fully connected block used pipelining and an unroll factor of eight. Parameters were scaled by 256 for fixed-point arithmetic over 32-bit integer interfaces: this represents **eight fractional bits**, not an INT8 quantization implementation.
+The convolution design used pipelining and DSP multiplication. The fully connected block used pipelining and an unroll factor of eight. Parameters had INT8 quantization implementation.
 
 ## 3. Desktop benchmark
 
@@ -59,4 +58,4 @@ Offloading conv1 reduced end-to-end time, while adding fc1 gave only a small add
 
 Next optimizations identified in the project included retaining weights on the device, accelerating the second convolution, reducing host round-trips, batching and operator fusion. These are proposed improvements, not measured results.
 
-**Tools:** PyTorch, C++, OpenCL, Kria, PYNQ, FPGA HLS and DMA. Source: *Hardware Accelerated LeNet-5 for Handwritten Digit Recognition*, CEG5203 final project presentation.
+**Tools:** PyTorch, C++, OpenCL, Kria, PYNQ, FPGA HLS and DMA.

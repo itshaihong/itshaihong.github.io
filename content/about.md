@@ -1,6 +1,9 @@
 # About & contact
 
-I am Haihong Yu, a Research Engineer working at the intersection of embedded systems, hardware acceleration and 3D perception. I am interested in engineering roles where I can develop, integrate and evaluate systems that operate on real hardware.
+<div class="profile-intro">
+<img class="profile-picture" src="assets/images/pfp.jpg" alt="Portrait of Haihong Yu">
+<p>I am Haihong, a Research Engineer working at the intersection of embedded systems, hardware acceleration and 3D perception. I am interested in engineering roles where I can develop, integrate and evaluate systems that operate on real hardware.</p>
+</div>
 
 ## Experience
 
@@ -33,9 +36,9 @@ Honours with Highest Distinction · Minor in Mathematics
 | Area | Tools and experience |
 |---|---|
 | Programming | C/C++, Python, MATLAB |
-| Embedded and FPGA | Zynq, Versal VE2302, Vitis HLS, Vivado, Verilog, STM32, ESP32, FreeRTOS |
-| Interfaces | SpaceWire, AXI, UART, SPI, CAN, I2C |
-| ML and robotics | PyTorch, TensorFlow, CUDA, ROS / ROS 2 |
+| Embedded and FPGA | Zynq, Versal, Vitis HLS, Vivado, STM32, ESP32, FreeRTOS |
+| Interfaces | SpaceWire, UART, SPI, CAN, I2C |
+| ML and robotics | PyTorch, CUDA, ROS / ROS 2 |
 | Research and development | Git, Docker, PyBullet, Blender, numerical verification and benchmark analysis |
 
 ## Contact
@@ -43,6 +46,5 @@ Honours with Highest Distinction · Minor in Mathematics
 - [haihongyu28@gmail.com](mailto:haihongyu28@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/haihongyu/)
 - [GitHub](https://github.com/itshaihong)
-- [StudentGuide](https://itshaihong.github.io/StudentGuide/)
 
 The project pages contain summaries and selected figures. Full papers, presentation decks and internal project source code are not distributed here.

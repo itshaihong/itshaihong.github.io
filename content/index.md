@@ -2,9 +2,12 @@
 
 ## Embedded systems, hardware acceleration & 3D perception
 
-I am a Research Engineer at the National University of Singapore's Satellite Technology and Research Centre, completing an MSc in Computer Engineering. I work across embedded integration, FPGA prototyping and algorithm research.
 
-I enjoy understanding a workload, turning it into a working implementation, and measuring what the system can actually do. My projects span camera interfaces, memory-intensive search, accelerated inference and geometry-guided reconstruction.
+<div class="profile-intro">
+<img class="profile-picture" src="assets/images/pfp.jpg" alt="Portrait of Haihong Yu">
+<p>I am a Research Engineer at the National University of Singapore's Satellite Technology and Research Centre, completing an MSc in Computer Engineering. I work across embedded integration, FPGA prototyping and algorithm research.
+I enjoy understanding a workload, turning it into a working implementation, and measuring what the system can actually do. My projects span camera interfaces, memory-intensive search, accelerated inference and geometry-guided reconstruction.</p>
+</div>
 
 [GitHub](https://github.com/itshaihong) · [LinkedIn](https://www.linkedin.com/in/haihongyu/) · [Email](mailto:haihongyu28@gmail.com)
 
@@ -20,7 +23,7 @@ Integrating object tracking, NvBlox depth fusion and inference-time geometric gu
 
 ![Tracking, measurement fusion and generative reconstruction pipeline](assets/images/reconstruction-pipeline.png)
 
-*From my MSc presentation. The project studies when measured geometry can help—and when errors in that evidence make guidance unreliable.*
+*The project studies when measured geometry can help—and when errors in that evidence make guidance unreliable.*
 
 ### [FPGA velocity search for space-based surveillance](sbss.html)
 
@@ -48,9 +51,9 @@ Satellite GNC firmware, hardware-interface drivers, SpaceWire middleware and a c
 
 ### [Wigglegram camera](camera.html)
 
-**Independent project · Hardware and software integration**
+**Ongoing hobby project · Hardware and software integration**
 
-A standalone camera device combining a Raspberry Pi Zero 2 W, four ESP32-CAM modules, custom PCB work and Wi-Fi image download to phones.
+A standalone camera device tha is able to capture wiggle 3D gif, combining a Raspberry Pi Zero 2 W, four ESP32-CAM modules, custom PCB work and Wi-Fi image download to phones.
 
 ---
 

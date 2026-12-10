@@ -1,10 +1,12 @@
 # Wigglegram camera
 
-**Independent hardware and software project**
+**Ongoing project · Hobby hardware and software project**
 
 ## 1. Goal
 
-Build a standalone multi-camera device that captures different viewpoints and makes the images available to a phone over Wi-Fi.
+Build a standalone multi-camera device that captures different viewpoints into a wiggle 3D gif, and makes the images available to a phone over Wi-Fi.
+
+![Wiggle effect demonstration](assets/images/wiggle.gif.gif)
 
 ## 2. My work
 
@@ -17,10 +19,18 @@ I designed PCB hardware and software around a Raspberry Pi Zero 2 W and four ESP
 | Custom PCB | Hardware integration |
 | Wi-Fi image download | Access to captured images from a phone |
 
+![Breadboard prototype.](assets/images/wiggle_hw.jpg)
+
+![Schematic]()
+
+![PCB layout and routing.]()
+
+![Power management]()
+
 ## 3. What it demonstrates
 
 This independent project combines hardware integration, embedded software and a user-facing image retrieval workflow. It complements my research work by requiring attention to how someone actually interacts with the finished device.
 
-The project is presented as a multi-camera device, not a calibrated stereo reconstruction system. No synchronization, calibration or quantitative imaging performance is claimed here.
 
-For related camera-interface work, see [Zynq firmware and camera integration](embedded.html).
+
+
